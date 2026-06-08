@@ -145,13 +145,22 @@ Engenharia da Computação
 Projeto desenvolvido exclusivamente para fins acadêmicos.
 
 ## Consultas demonstrativas 
-SELECT nome, especie, raca FROM animal;
-SELECT nome, crmv FROM veterinario WHERE status = 'A';
-SELECT nome, estoque FROM medicamento WHERE estoque < 30;
-SELECT nome, raca FROM animal WHERE especie = 'Cachorro';
-SELECT a.nome AS animal, t.nome AS tutor FROM animal a INNER JOIN tutor t ON a.id_tutor = t.id_tutor;
-SELECT v.nome, e.nome AS especialidade FROM veterinario v INNER JOIN veterinario_especialidade ve ON v.id_veterinario = ve.id_veterinario INNER JOIN especialidade e ON ve.id_especialidade = e.id_especialidade;
-SELECT a.nome, e.nome AS exame, ce.resultado FROM consulta_exame ce INNER JOIN consulta c ON ce.id_consulta = c.id_consulta INNER JOIN animal a ON c.id_animal = a.id_animal INNER JOIN exame e ON ce.id_exame = e.id_exame;
-SELECT a.nome, m.nome AS medicamento FROM prescricao p INNER JOIN consulta c ON p.id_consulta = c.id_consulta INNER JOIN animal a ON c.id_animal = a.id_animal INNER JOIN medicamento m ON p.id_medicamento = m.id_medicamento;
-SELECT a.nome, COUNT(c.id_consulta) AS total_consultas FROM animal a INNER JOIN consulta c ON a.id_animal = c.id_animal GROUP BY a.nome HAVING COUNT(c.id_consulta) > 1;
-SELECT nome, valor FROM medicamento WHERE valor = ( SELECT MAX(valor) FROM medicamento );
+* SELECT nome, especie, raca FROM animal;
+  
+* SELECT nome, crmv FROM veterinario WHERE status = 'A';
+  
+* SELECT nome, estoque FROM medicamento WHERE estoque < 30;
+  
+* SELECT nome, raca FROM animal WHERE especie = 'Cachorro';
+  
+* SELECT a.nome AS animal, t.nome AS tutor FROM animal a INNER JOIN tutor t ON a.id_tutor = t.id_tutor;
+  
+* SELECT v.nome, e.nome AS especialidade FROM veterinario v INNER JOIN veterinario_especialidade ve ON v.id_veterinario = ve.id_veterinario INNER JOIN especialidade e ON ve.id_especialidade = e.id_especialidade;
+  
+* SELECT a.nome, e.nome AS exame, ce.resultado FROM consulta_exame ce INNER JOIN consulta c ON ce.id_consulta = c.id_consulta INNER JOIN animal a ON c.id_animal = a.id_animal INNER JOIN exame e ON ce.id_exame = e.id_exame;
+  
+* SELECT a.nome, m.nome AS medicamento FROM prescricao p INNER JOIN consulta c ON p.id_consulta = c.id_consulta INNER JOIN animal a ON c.id_animal = a.id_animal INNER JOIN medicamento m ON p.id_medicamento = m.id_medicamento;
+  
+* SELECT a.nome, COUNT(c.id_consulta) AS total_consultas FROM animal a INNER JOIN consulta c ON a.id_animal = c.id_animal GROUP BY a.nome HAVING COUNT(c.id_consulta) > 1;
+  
+* SELECT nome, valor FROM medicamento WHERE valor = ( SELECT MAX(valor) FROM medicamento );
